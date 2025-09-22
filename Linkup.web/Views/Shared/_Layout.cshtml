@@ -1,0 +1,170 @@
+﻿@{
+    var currentPage = ViewContext.RouteData.Values["controller"]?.ToString();
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>@currentPage</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/>
+    <link rel="stylesheet" href="~/Linkup.web.styles.css" asp-append-version="true"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <style>
+        /* Mobile sidebar overlay */
+        #sidebarOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1040;
+            display: none;
+        }
+        
+        #leftSidebar.mobile-open {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1050;
+            transform: translateX(0);
+            transition: transform 0.3s ease;
+            background: white;
+        }
+        
+        @@media (max-width: 991.98px) {
+            #leftSidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+        }
+    </style>
+</head>
+<body style="font-family: 'Raleway', sans-serif; margin:0">
+   
+<!-- Mobile sidebar overlay -->
+<div id="sidebarOverlay"></div>
+
+<div class="container-fluid d-lg-flex bg-light">
+    
+    <!-- Left Sidebar -->
+    <div id="leftSidebar" class="vh-100 p-3 d-none d-lg-block" style="width: 320px;">
+        <!-- Close button for mobile -->
+        <div class="d-flex justify-content-between align-items-center d-lg-none mb-3">
+            <h1 class="fw-bold mb-0" style="font-family: Algerian;">
+                <i class="bi bi-link-45deg" style="color: #0A58CA"></i>Link<span style="color: #0A58CA; vertical-align: super; font-size: 0.8em;">UP</span>
+            </h1>
+            <button class="btn btn-outline-secondary" id="sidebar-close">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+        
+        <!-- Logo for desktop -->
+        <h1 class="text-center fw-bold my-3 d-none d-lg-block" style="font-family: Algerian;">
+            <i class="bi bi-link-45deg" style="color: #0A58CA"></i>Link<span style="color: #0A58CA; vertical-align: super; font-size: 0.8em;">UP</span>
+        </h1>
+        
+        <nav class="nav flex-column align-content-end gap-3 fs-5">
+            <a style="color: #0A58CA" class="fw-bold text-decoration-none nav-link rounded-3 @(currentPage == "Home" ? "border" : "")" asp-controller="Home" asp-action="Index">
+                <i class="bi bi-house m-2"></i>Home
+            </a>
+            <a style="color: #0A58CA" class="fw-bold text-decoration-none nav-link rounded-3 @(currentPage == "Chat" ? "border" : "")" asp-controller="Chat" asp-action="Index">
+                <i class="bi bi-chat-left m-2"></i>Chat
+            </a>
+            <a style="color: #0A58CA" class="fw-bold text-decoration-none nav-link rounded-3 @(currentPage == "Notification" ? "border" : "")" asp-controller="Notification" asp-action="Index">
+                <i class="bi bi-bell m-2"></i>Notification
+            </a>
+            <a style="color: #0A58CA" class="fw-bold text-decoration-none nav-link rounded-3 @(currentPage == "Search" ? "border" : "")" asp-controller="Search" asp-action="Index">
+                <i class="bi bi-search m-2"></i>Search
+            </a>
+            <a style="color: #0A58CA" class="fw-bold text-decoration-none nav-link rounded-3 @(currentPage == "Profile" ? "border" : "")" asp-controller="Profile" asp-action="Index">
+                <i class="bi bi-person m-2"></i>Profile
+            </a>
+            <a style="color: #0A58CA" class="fw-bold text-decoration-none nav-link rounded-3" asp-controller="Auth" asp-action="Logout">
+                <i class="bi bi-box-arrow-right m-2"></i>Logout
+            </a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-grow-1 p-3 overflow-y-auto vh-100" style="background-color: #F6F9FF;">
+        <button class="btn btn-primary d-lg-none mb-2" id="menu-toggle">
+            <i class="bi bi-list"></i>
+        </button>
+        @RenderBody()
+    </main>
+
+    <!-- Right Sidebar -->
+    <div class="vh-100 p-3 d-none d-lg-block" style="width: 400px;">
+        @await Component.InvokeAsync("Suggestions")
+    </div>
+</div>
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/site.js" asp-append-version="true"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="~/js/signalr/dist/browser/signalr.js"></script>
+@await RenderSectionAsync("Scripts", required: false)
+
+<script>
+    const menuToggle = document.getElementById("menu-toggle");
+    const sidebarClose = document.getElementById("sidebar-close");
+    const sidebar = document.getElementById("leftSidebar");
+    const overlay = document.getElementById("sidebarOverlay");
+
+    function openSidebar() {
+        sidebar.classList.remove("d-none");
+        sidebar.classList.add("mobile-open");
+        overlay.style.display = "block";
+        document.body.style.overflow = "hidden"; // Prevent background scroll
+    }
+
+    function closeSidebar() {
+        sidebar.classList.remove("mobile-open");
+        overlay.style.display = "none";
+        document.body.style.overflow = ""; // Restore scroll
+        
+        // Hide sidebar after animation completes
+        setTimeout(() => {
+            if (!sidebar.classList.contains("mobile-open")) {
+                sidebar.classList.add("d-none");
+            }
+        }, 300);
+    }
+
+    // Open sidebar
+    menuToggle.addEventListener("click", openSidebar);
+
+    // Close sidebar with close button
+    sidebarClose.addEventListener("click", closeSidebar);
+
+    // Close sidebar when clicking overlay
+    overlay.addEventListener("click", closeSidebar);
+
+    // Close sidebar on escape key
+    document.addEventListener("keydown", function(e) {
+        if (e.key === "Escape" && sidebar.classList.contains("mobile-open")) {
+            closeSidebar();
+        }
+    });
+
+    // Optional: Close sidebar when clicking navigation links on mobile
+    const navLinks = sidebar.querySelectorAll("a");
+    navLinks.forEach(link => {
+        link.addEventListener("click", () => {
+            if (window.innerWidth < 992) {
+                closeSidebar();
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

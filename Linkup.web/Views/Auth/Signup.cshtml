@@ -1,0 +1,41 @@
+@{
+    Layout = "_AuthLayout";
+}
+@model Linkup.web.ViewModel.RegisterViewModel
+
+<section class="d-flex flex-column flex-md-row justify-content-center align-items-center gap-3 gap-md-5 px-3" style="min-height: 90vh;">
+    <div class="d-flex flex-column text-center text-md-start">
+        <h1 class="fw-bold my-4" style="font-family: Algerian;">
+            <i class="bi bi-link-45deg" style="color: #0A58CA;"></i>Link<span style="color: #0A58CA; vertical-align: super; font-size: 0.8em;">UP</span>
+        </h1>
+        <p class="text-muted mx-auto mx-md-0" style="max-width: 400px;">
+            Create your LinkUP account and start connecting with friends! Check your inbox for a verification email to activate your account.
+        </p>
+    </div>
+    <div class="w-100 p-4 d-flex flex-column gap-3" style="max-width: 400px;">
+        <h1 class="fw-bold my-4" style="font-family: Algerian;">Signup</h1>
+        <form class="d-flex flex-column gap-3" method="post" asp-action="Register" asp-controller="Auth">
+            <div class="d-flex flex-column">
+                <label asp-for="Fullname">Fullname</label>
+                <input asp-for="Fullname" class="form-control form-control-md" style="outline: none; box-shadow: none;" />
+                <span asp-validation-for="Fullname" class="text-danger"></span>
+            </div>
+            <div class="d-flex flex-column">
+                <label asp-for="Email">Email</label>
+                <input asp-for="Email" class="form-control form-control-md" style="outline: none; box-shadow: none;" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="d-flex flex-column">
+                <label asp-for="Password">Password</label>
+                <input asp-for="Password" type="password" class="form-control form-control-md" style="outline: none; box-shadow: none;" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+            <button class="btn text-white" style="background-color: #0A58CA; outline: none; box-shadow: none;">Signup</button>
+        </form>
+        <p>Already have an account? <a asp-action="Index">click here</a></p>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,40 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36414.22 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Linkup.web", "Linkup.web\Linkup.web.csproj", "{5C95BFA7-56E9-4380-B77E-C5740FE6E9C3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Linkup.infrastructure", "Linkup.infrastructure\Linkup.infrastructure.csproj", "{B28E8A95-E430-413C-9BAF-2B601AD6F78E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Linkup.domain", "Linkup.domain\Linkup.domain.csproj", "{326AD703-D162-4095-B990-DB470D8E5A0D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Linkup.application", "Linkup.application\Linkup.application.csproj", "{64644510-97F7-4008-AA46-F9386F81B69E}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5C95BFA7-56E9-4380-B77E-C5740FE6E9C3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5C95BFA7-56E9-4380-B77E-C5740FE6E9C3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5C95BFA7-56E9-4380-B77E-C5740FE6E9C3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5C95BFA7-56E9-4380-B77E-C5740FE6E9C3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B28E8A95-E430-413C-9BAF-2B601AD6F78E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B28E8A95-E430-413C-9BAF-2B601AD6F78E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B28E8A95-E430-413C-9BAF-2B601AD6F78E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B28E8A95-E430-413C-9BAF-2B601AD6F78E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{326AD703-D162-4095-B990-DB470D8E5A0D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{326AD703-D162-4095-B990-DB470D8E5A0D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{326AD703-D162-4095-B990-DB470D8E5A0D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{326AD703-D162-4095-B990-DB470D8E5A0D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{64644510-97F7-4008-AA46-F9386F81B69E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{64644510-97F7-4008-AA46-F9386F81B69E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{64644510-97F7-4008-AA46-F9386F81B69E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{64644510-97F7-4008-AA46-F9386F81B69E}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

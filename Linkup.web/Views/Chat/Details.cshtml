@@ -1,0 +1,74 @@
+﻿@model Linkup.web.ViewModel.ChatDetailsPageViewModel;
+@using System.Security.Claims
+
+
+<div class="container my-3" style="max-width: 800px; margin:auto; display:flex; flex-direction:column; height:100vh;">
+
+    <div class="card  shadow-sm rounded-3 mb-4 p-3">
+       
+        <div class="d-flex align-items-center gap-4 ">
+            <a href="/chat" class="fs-5 text-muted">
+                <i class="bi bi-arrow-left"></i>
+            </a>
+            <div class="d-flex align-items-center">
+                <img src="~/images/@Model.ImageUrl"
+                     alt=""
+                     class="rounded-circle border me-2"
+                     width="40" height="40" />
+                   <div class="ms-1">
+                    <a href="/profile/details?userId=@Model.UserId" class="d-block mb-0 fw-bold text-dark text-decoration-none">
+                       @Model.Fullname
+                    </a>
+                    <small class="text-muted">@("@" +Model.Username)</small>
+                   </div>
+
+              </div>
+
+        </div>
+       
+
+    </div>
+
+
+    <div class="card shadow-sm rounded-3 p-3 mb-4 d-flex flex-column" style="height: 400px;">
+        <div class="overflow-auto p-3 flex-grow-1 chatContainer" style="background:#f8f9fa;" id="@User.FindFirstValue(ClaimTypes.NameIdentifier)">
+            @if (Model.chats.Count == 0)
+            {
+                <p class="text-center text-muted">No chats to display.</p>
+            }
+            else
+            {
+                @foreach (var msg in Model.chats)
+                {
+                    var isSender = User.FindFirstValue(ClaimTypes.NameIdentifier) == msg.SenderId;
+                    <div class="d-flex mb-3 @(isSender ? "justify-content-end" : "justify-content-start")">
+                        <div class="@(isSender ? "bg-primary text-white" : "bg-light text-dark border") rounded-pill px-3 py-2 position-relative" style="max-width: 90%;">
+                            <div class="pe-5">@msg.Message</div>
+                            <small class="position-absolute bottom-0 end-0 pe-2 pb-1 @(isSender ? "" : "text-muted")" style="font-size: 0.7rem; @(isSender ? "opacity: 0.8;" : "")">
+                                @msg.CreatedAt.ToString("HH:mm")
+                            </small>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+
+
+    @* //chat form *@
+
+
+    <div class="card shadow-sm rounded-3 p-3" style="flex-shrink:0;">
+          <input type="text" id="receiverId" hidden value="@Model.UserId"/>
+              <textarea style="height:100px;outline:none;box-shadow:none" id="msgTextArea" class="form-control" placeholder="write a message"> </textarea>
+           
+    </div>
+</div>
+
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/chat.js"></script>
+    <script src="~/js/notification.js"></script>
+}

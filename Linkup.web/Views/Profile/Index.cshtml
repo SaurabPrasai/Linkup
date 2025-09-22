@@ -1,0 +1,122 @@
+@using System.Security.Claims
+@using System.Linq
+
+<div class="container my-3" style="max-width: 800px; margin:auto;">
+
+    @* Profile Info Card *@
+    <div class="card shadow-sm rounded-3 p-4 mb-4 ">
+        <img src="~/images/@Model.ImageUrl"
+             class="rounded-circle border mb-3"
+             style="height: 150px; width: 150px; object-fit: cover;"
+             alt="User avatar" />
+        <div>
+            <span class="fw-bold fs-4 text-dark">@Model.Fullname</span>
+            <span class="text-muted ms-2">@('@' + Model.Username)</span>
+
+           <div class="suggestionContainer-@Model.UserId">
+
+
+                @{
+                    if (Model.UserId != User.FindFirstValue(ClaimTypes.NameIdentifier))
+                    {
+                        if (Model.Status == Linkup.domain.Entities.FriendStatus.ACCEPT)
+                        {
+                            <button class="btn btn-primary btn-sm" style="outline:none; box-shadow:none;">Connected</button>
+                        }
+                        else
+                        {
+                            if (Model.notification?.Status == null)
+                            {
+                                <button data-receiver-id="@Model.UserId" data-status="@(Model.notification?.Status)" class="btn btn-primary btn-sm btn-@Model.UserId" style="outline:none; box-shadow:none;" onclick="toggleSendFriendRequest(this)">Connect</button>
+                            }
+                            else if (Model.notification?.Status == Linkup.domain.Entities.FriendStatus.PENDING && Model.notification?.SenderId.ToString() == User?.FindFirstValue(ClaimTypes.NameIdentifier))
+                            {
+                                <button data-receiver-id="@Model.UserId" data-status="@(Model.notification?.Status)" onclick="toggleSendFriendRequest(this)" class="btn btn-primary btn-sm btn-@Model.UserId" style="outline:none; box-shadow:none;">Cancel</button>
+                            }
+                            else if (Model.notification?.Status == Linkup.domain.Entities.FriendStatus.PENDING && Model.notification?.ReceiverId.ToString() == User?.FindFirstValue(ClaimTypes.NameIdentifier))
+                            {
+
+                                <button class="btn btn-primary btn-sm btn-accept-@Model.UserId" style="outline:none; box-shadow:none;" onclick="acceptRequest('@Model.UserId')">Accept</button>
+                                <button class="btn btn-secondary btn-sm btn-reject-@Model.UserId" style="outline:none; box-shadow:none;" onclick="rejectRequest('@Model.UserId')">Reject</button>
+
+                            }
+                        }
+                    }
+                  
+
+                  
+                }
+            </div>
+
+         
+        </div>
+    </div>
+
+    @* Status / Posts Card *@
+    <div class="card shadow-sm rounded-3 p-4">
+        <h3 class="fw-semibold mb-4">@((User.FindFirstValue(ClaimTypes.NameIdentifier) == Model.UserId) ? "Your Status" : "Status")</h3>
+
+        @if (Model.Posts.Count == 0)
+        {
+            <h5 class="text-center text-muted mb-0">No posts yet</h5>
+        }
+        else
+        {
+            <div class="d-flex flex-column gap-3">
+                @foreach (var post in Model.Posts)
+                {
+                    <div class="card  shadow-sm rounded-3 p-3">
+                       <div class=" flex-row d-flex justify-content-between align-items-center">
+                         <div class="d-flex align-items-start gap-3 mb-2">
+                              <img src="~/images/@post.ImageUrl"
+                                 class="rounded-circle border"
+                                 style="height: 50px; width: 50px; object-fit: cover;"
+                                 alt="User avatar" />
+                            <div class="flex-grow-1">
+                                <div>
+                                    <span class="fw-bold text-dark">@post.Fullname</span>
+                                    <span class="text-muted ms-2">@('@' + post.Username)</span>
+                                </div>
+                                <div>
+                                    <small class="text-muted">@post.CreatedAt.ToString("g")</small>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div>
+                                @if (post.UserId == User.FindFirstValue(ClaimTypes.NameIdentifier)){
+                                    <a href="/post/delete/@post.Id" class="fs-4 text-muted"> <i class="bi bi-trash"></i></a>
+                                }
+                        </div>      
+
+                       </div>
+
+                        <p class="my-2 fs-5 text-dark">@post.Content</p>
+
+                        <div class="d-flex gap-2 mt-2">
+                            <button onclick="likePost('@post.Id','@(User.FindFirstValue(ClaimTypes.NameIdentifier))')" id="likeButton-@post.Id" style="outline:none;box-shadow:none;" class="btn btn-primary flex-grow-1 h-100 d-flex align-items-center justify-content-center gap-2">
+                                <i class="bi bi-hand-thumbs-up "></i> Like<span id="likeCount-@post.Id">(@post.LikeCount)</span>
+                            </button>
+
+                            <a href="/post/details/@post.Id"
+                               class="btn btn-primary flex-grow-1 d-flex align-items-center justify-content-center gap-2"
+                               style="outline:none; box-shadow:none;">
+                                <i class="bi bi-chat"></i> Comment<span>(@post.CommentCount)</span>
+                            </a>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    
+    <script src="~/js/like.js"></script>
+    <script src="~/js/notification.js"></script>
+    
+}
+
+
+

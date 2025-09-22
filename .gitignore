@@ -1,0 +1,9 @@
+.vs
+.idea
+linkup.runasp.net-WebDeploy.publishSettings
+
+**/bin/
+**/obj/
+Properties
+appsettings.Development.json
+appsettings.json

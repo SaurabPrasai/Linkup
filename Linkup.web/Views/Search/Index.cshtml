@@ -1,0 +1,53 @@
+@model Linkup.web.ViewModel.SearchPageViewModel
+@using System.Security.Claims
+
+<div class="container my-3" style="max-width: 800px; margin:auto;">
+
+    @* Search Bar Card *@
+    <div class="card shadow-sm rounded-3 p-4 mb-4">
+        <h2 class="mb-3 fw-semibold">Search</h2>
+        <form asp-action="Index" method="get">
+            <input type="search" name="searchTerm"
+                   class="w-100 p-3 rounded-3 form-control form-control-md"
+                   placeholder="Search by fullname or username..."
+                   style="outline:none; box-shadow:none; height:50px;" />
+        </form>
+    </div>
+
+    @* Results Card *@
+    <div class="card shadow-sm rounded-3 p-4">
+        @if (!Model.SearchFound.Any() && string.IsNullOrEmpty(Model.Title))
+        {
+            <p class="text-center text-muted mb-0">No results to display.</p>
+        }
+        else
+        {
+            <h4 class="mb-3 fw-semibold">@Model.Title</h4>
+            <div class="d-flex flex-column gap-3">
+                @foreach (var user in Model.SearchFound)
+                {
+                    <div class="d-flex align-items-start gap-3 p-3 border rounded-3 shadow-sm bg-white">
+                        <img src="~/images/@user.ImageUrl"
+                             class="rounded-circle border"
+                             style="height: 50px; width: 50px; object-fit: cover;"
+                             alt="User avatar" />
+                        <div class="flex-grow-1">
+                            <div>
+                                <a href="@(User.FindFirstValue(ClaimTypes.NameIdentifier) == user.UserId ? "/Profile" : Url.Action("Details", "Profile", new { userId = user.UserId }))"
+                                   class="fw-bold text-decoration-none text-dark">@user.FullName</a>
+                                <span class="text-muted ms-2">@('@' + user.UserName)</span>
+                            </div>
+                            <div>
+                                <small class="text-muted">@user.CreatedAt.ToString("g")</small>
+                            </div>
+                            @* @if (!string.IsNullOrEmpty(user.Bio))
+                            {
+                                <p class="text-muted mb-0">@user.Bio</p>
+                            } *@
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>

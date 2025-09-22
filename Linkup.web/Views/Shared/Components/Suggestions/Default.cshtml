@@ -1,0 +1,84 @@
+﻿@model IEnumerable<Linkup.web.ViewModel.SuggestionViewModel>
+@using System.Security.Claims
+
+<div >
+            <h4 class="fw-bold my-3" style="font-family: Algerian; ">Suggestions</h4>
+
+    @foreach (var user in Model)
+    {
+        <div class="card mb-2 p-2" style="width: 100%;">
+            <div class="d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center">
+                    <img src="~/images/@user.ImageUrl"
+                         alt="@user.FullName"
+                         class="rounded-circle border me-2"
+                         width="40" height="40" />
+                   <div class="ms-1">
+    <a href="/profile/details?userId=@user.UserId" class="d-block mb-0 fw-bold text-dark text-decoration-none">
+        @user.FullName
+    </a>
+    <small class="text-muted">@("@"+user.UserName)</small>
+</div>
+
+                </div>
+                @* <button id="btn-@user.UserId" data-receiver-id="@user.UserId" data-status="@(user.Status)" class="btn btn-primary btn-sm" style="outline:none; box-shadow:none;" onclick="toggleSendFriendRequest(this)"> @(user.Status == null ? "Connect" : "Cancel")</button> *@
+               <div class="suggestionContainer-@user.UserId">
+
+             
+                @{
+                    if (user.notification?.Status == null)
+                    {
+                            <button  data-receiver-id="@user.UserId" data-status="@(user.notification?.Status)" class="btn btn-primary btn-sm btn-@user.UserId" style="outline:none; box-shadow:none;" onclick="toggleSendFriendRequest(this)">Connect</button>
+                    }
+                    else if (user.notification?.Status ==Linkup.domain.Entities.FriendStatus.PENDING && user.notification?.SenderId.ToString()==User?.FindFirstValue(ClaimTypes.NameIdentifier))
+                    {
+                            <button data-receiver-id="@user.UserId" data-status="@(user.notification?.Status)" onclick="toggleSendFriendRequest(this)" class="btn btn-primary btn-sm btn-@user.UserId" style="outline:none; box-shadow:none;">Cancel</button>
+                    }
+                    else if (user.notification?.Status == Linkup.domain.Entities.FriendStatus.PENDING && user.notification?.ReceiverId.ToString() == User?.FindFirstValue(ClaimTypes.NameIdentifier))
+                    {
+
+                            <button  class="btn btn-primary btn-sm btn-accpet-@user.UserId" style="outline:none; box-shadow:none;" onclick="acceptRequest('@user.UserId')">Accept</button>
+                            <button  class="btn btn-secondary btn-sm btn-reject-@user.UserId" style="outline:none; box-shadow:none;" onclick="rejectRequest('@user.UserId')">Reject</button>
+                      
+                    }
+            
+                }
+                </div>
+                
+            </div>
+        </div>
+    }
+    <a href="https://github.com/yourusername/yourrepo" target="_blank" style="text-decoration: none;">
+        <div class="card mt-3 p-3 text-center shadow-sm hover-shadow" style="cursor: pointer;">
+            <div class="d-flex align-items-center justify-content-center">
+                <i class="bi bi-github fs-2 me-2"></i>
+                <div>
+                    <p class="mb-0 fw-bold">This project is open sourced on GitHub.</p>
+                  
+                </div>
+            </div>
+        </div>
+    </a>
+</div>
+
+
+<div class="card mt-3 p-3 text-center shadow-sm hover-shadow">
+    <div class="d-flex align-items-center justify-content-center">
+        <i class="bi bi-code-slash fs-2 me-2"></i> 
+        <div>
+            <p class="mb-0 fw-bold">Built with ASP.NET Razor Pages & SignalR</p>
+      
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script src="~/js/notification.js"></script>
+}
+
+
+
+
+
+

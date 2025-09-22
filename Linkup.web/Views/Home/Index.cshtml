@@ -1,0 +1,85 @@
+﻿@model Linkup.web.ViewModel.HomePageViewModel
+@using System.Security.Claims
+
+<div class="container my-3" style="max-width: 800px; margin:auto;">
+
+    @* 1️⃣ New Post Card *@
+    <div class="card shadow-sm rounded-3 p-4 mb-4">
+        <h3 class="fw-semibold mb-3">Create Post</h3>
+        <form method="post" asp-action="CreatePost" asp-controller="Post">
+            <div class="position-relative">
+                <textarea asp-for="NewPost.Content"
+                          class="form-control"
+                          style="min-height:7em; outline:none; box-shadow:none;"
+                          placeholder="Share your thoughts..."></textarea>
+                <button type="submit"
+                        class="btn btn-primary position-absolute bottom-0 end-0 m-2"
+                        style="outline:none; box-shadow:none;">
+                    <i class="bi bi-send"></i>
+                </button>
+            </div>
+        
+        </form>
+    </div>
+
+    @* 2️⃣ Status Feed + Posts Card *@
+    <div class="card shadow-sm rounded-3 p-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="mb-0">Status Feed</h3>
+           
+        </div>
+
+        @if (!Model.Posts.Any())
+        {
+            <h5 class="text-center text-muted mb-0">No posts yet</h5>
+        }
+        else
+        {
+            <div class="d-flex flex-column gap-3">
+                @foreach (var post in Model.Posts)
+                {
+                    <div class="card  shadow-sm rounded-3 p-3">
+                        <div class="d-flex align-items-start gap-3 mb-2">
+                            <img src="~/images/@post.ImageUrl"
+                                 class="rounded-circle border"
+                                 style="height: 50px; width: 50px; object-fit: cover;"
+                                 alt="User avatar" />
+                            <div class="flex-grow-1">
+                                <div>
+                                    <a href="@(User.FindFirstValue(ClaimTypes.NameIdentifier) == post.UserId ? "/Profile" : Url.Action("Details", "Profile", new { userId = post.UserId }))"
+                                       class="fw-bold text-decoration-none text-dark">@post.Fullname</a>
+                                    <span class="text-muted ms-2">@('@' + post.Username)</span>
+                                </div>
+                                <div>
+                                    <small class="text-muted">@post.CreatedAt.ToString("g")</small>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="my-2 fs-5 text-dark">@post.Content</p>
+                        <div class="d-flex gap-2 mt-2">
+
+                            <button onclick="likePost('@post.Id','@(User.FindFirstValue(ClaimTypes.NameIdentifier))')" id="likeButton-@post.Id" style="outline:none;box-shadow:none;" class="btn btn-primary flex-grow-1 h-100 d-flex align-items-center justify-content-center gap-2">
+                                <i class="bi bi-hand-thumbs-up "></i> Like<span id="likeCount-@post.Id">(@post.LikeCount)</span>
+                                </button>
+                           
+                            <a href="/post/details/@post.Id"
+                               class="btn btn-primary flex-grow-1 d-flex align-items-center justify-content-center gap-2"
+                               style="outline:none; box-shadow:none;">
+                                <i class="bi bi-chat"></i> Comment<span>(@post.CommentCount)</span>
+                            </a>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+ 
+    <script src="~/js/like.js"></script>
+     <script src="~/js/notification.js"></script>
+}
+
+

@@ -1,0 +1,111 @@
+﻿@model Linkup.web.ViewModel.PostDetailsViewModel
+@using System.Security.Claims
+
+<div class="container my-3" style="max-width: 800px; margin:auto; display:flex; flex-direction:column; height:100vh;">
+
+    <div class="card  shadow-sm rounded-3 mb-4 p-3">
+        <div class=" flex-row d-flex justify-content-between align-items-center">
+
+        <div class="d-flex align-items-start gap-3 mb-2">
+            <img src ="~/images/@Model.PostDetails.ImageUrl"
+                 class="rounded-circle border"
+                 style="height: 50px; width: 50px; object-fit: cover;"
+                 alt="User avatar" />
+            <div class="flex-grow-1">
+                <div>
+                    <a href="@(User.FindFirstValue(ClaimTypes.NameIdentifier) == Model.PostDetails.UserId ? "/Profile" : Url.Action("Details", "Profile", new { userId = Model.PostDetails.UserId }))"
+                       class="fw-bold text-decoration-none text-dark">@Model.PostDetails.Fullname</a>
+                    <span class="text-muted ms-2">@('@' + Model.PostDetails.Username)</span>
+                </div>
+                <div>
+                    <small class="text-muted">@Model.PostDetails.CreatedAt.ToString("g")</small>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            @if (Model.PostDetails.UserId == User.FindFirstValue(ClaimTypes.NameIdentifier))
+            {
+                <a href="/post/delete/@Model.PostDetails.Id" class="fs-4 text-muted"> <i class="bi bi-trash"></i></a>
+            }
+        </div>
+
+                </div>
+
+        <p class="my-2 fs-5 text-dark">@Model.PostDetails.Content</p>
+        <div class="d-flex gap-2 mt-2">
+            <button onclick="likePost('@Model.PostDetails.Id','@(User.FindFirstValue(ClaimTypes.NameIdentifier))')" id="likeButton-@Model.PostDetails.Id" style="outline:none;box-shadow:none;" class="btn btn-primary flex-grow-1 h-100 d-flex align-items-center justify-content-center gap-2">
+                <i class="bi bi-hand-thumbs-up "></i> Like<span id="likeCount-@Model.PostDetails.Id">(@Model.PostDetails.LikeCount)</span>
+            </button>
+            <a href="/post/details/@Model.PostDetails.Id"
+               class="btn btn-primary flex-grow-1 d-flex align-items-center justify-content-center gap-2"
+               style="outline:none; box-shadow:none;">
+                <i class="bi bi-chat"></i> Comment <span>(@Model.PostDetails.CommentCount)</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="card  shadow-sm rounded-3 p-3 mb-4 d-flex flex-column" style="min-height: 400px;">
+
+    @* Comments List (Scrollable) *@
+    <div class="flex-grow-1 overflow-auto mb-3">
+        <h4 class="fw-semibold mb-3">Comments</h4>
+        @if (Model.PostDetails.Comments.Count == 0)
+        {
+            <h5 class="text-center text-muted">No Comments yet</h5>
+        }
+        else
+        {
+            @foreach (var comment in Model.PostDetails.Comments)
+            {
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <div class="d-flex flex-start">
+                            <img class="rounded-circle shadow-1-strong me-3"
+                                     src="~/images/@comment.ImageUrl"
+                                 alt="avatar" width="40" height="40" />
+                            <div class="w-100">
+                                <div class="mb-1">
+                                    <h6 class="text-primary fw-bold mb-0">
+                                            <a href="@(User.FindFirstValue(ClaimTypes.NameIdentifier) == comment.UserId ? "/Profile" : Url.Action("Details", "Profile", new { userId = Model.PostDetails.UserId }))" class="fw-bold text-decoration-none text-dark">@comment.Fullname</a>
+                                        <span class="text-muted ms-1 fw-normal">@comment.Username</span>
+                                    </h6>
+                                    <small class="text-muted">@comment.CreatedAt</small>
+                                </div>
+                                <p class="text-body mb-0">@comment.Content</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+
+    </div>
+    @* Comment Input Fixed at Bottom *@
+    <div class="card shadow-sm rounded-3 p-3" style="flex-shrink:0;">
+        <form asp-action="CreateComment" asp-controller="Comment">
+            <div class="position-relative">
+                <textarea asp-for="NewComment.Content" class="form-control"
+                          style="min-height:5em; outline:none; box-shadow:none;"
+                          placeholder="Write a comment..."></textarea>
+
+                <input asp-for="NewComment.PostId" hidden />
+                <input asp-for="NewComment.UserId" hidden />
+                <button type="submit"
+                        class="btn btn-primary position-absolute bottom-0 end-0 m-2">
+                    <i class="bi bi-send"></i>
+                </button>
+            </div>
+        </form>
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/like.js"></script>
+       <script src="~/js/notification.js"></script>
+}
+
+
