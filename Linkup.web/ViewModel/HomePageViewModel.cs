@@ -6,6 +6,8 @@ namespace Linkup.web.ViewModel
     {
         [Required(ErrorMessage = "Content body is required")]
         public string Content { get; set; }
+
+        public IFormFile? Image { get; set; }
     }
 
     public class HomePageViewModel

@@ -8,7 +8,7 @@ namespace Linkup.application.Interfaces.Services
 {
     public interface IPostService
     {
-        Task Create(string content, Guid userId);
+        Task Create(string content, Guid userId,string? fileName);
 
         Task Remove(string postId);
     }

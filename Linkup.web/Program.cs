@@ -28,7 +28,7 @@ builder.Services.AddSignalR();
 //        errorNumbersToAdd: null
 //    );
 //}));
-builder.Services.AddDbContext<AppDbContext>(options => options.UseMySql(connectionString,new MariaDbServerVersion(ServerVersion.AutoDetect(connectionString))));
+builder.Services.AddDbContext<AppDbContext>(options => options.UseMySql(connectionString, new MariaDbServerVersion(ServerVersion.AutoDetect(connectionString))));
 builder.Services.AddScoped<IAuthService, AuthService>();
  builder.Services.AddScoped<IAuthRepository,AuthRepository>();
 builder.Services.AddScoped<IUserService, UserService>();

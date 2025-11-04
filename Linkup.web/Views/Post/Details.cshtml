@@ -33,13 +33,23 @@
                 </div>
 
         <p class="my-2 fs-5 text-dark">@Model.PostDetails.Content</p>
+
+
+        @if (Model.PostDetails.PostImageUrl != null)
+        {
+            <img src="~/uploads/@Model.PostDetails.PostImageUrl" alt=""
+                 style="width:100%; max-height:400px; object-fit:cover; border-radius:12px; margin-bottom:12px; display:block;" />
+        }
+
         <div class="d-flex gap-2 mt-2">
-            <button onclick="likePost('@Model.PostDetails.Id','@(User.FindFirstValue(ClaimTypes.NameIdentifier))')" id="likeButton-@Model.PostDetails.Id" style="outline:none;box-shadow:none;" class="btn btn-primary flex-grow-1 h-100 d-flex align-items-center justify-content-center gap-2">
+            <button onclick="likePost('@Model.PostDetails.Id','@(User.FindFirstValue(ClaimTypes.NameIdentifier))')" id="likeButton-@Model.PostDetails.Id" style="outline:none;box-shadow:none; border-radius:8px; padding:4px 0; font-weight:500;"
+                    class="btn btn-primary flex-grow-1 h-100 d-flex align-items-center justify-content-center gap-2">
+                >
                 <i class="bi bi-hand-thumbs-up "></i> Like<span id="likeCount-@Model.PostDetails.Id">(@Model.PostDetails.LikeCount)</span>
             </button>
             <a href="/post/details/@Model.PostDetails.Id"
                class="btn btn-primary flex-grow-1 d-flex align-items-center justify-content-center gap-2"
-               style="outline:none; box-shadow:none;">
+               style="outline:none; box-shadow:none; border-radius:8px; padding:4px 0; font-weight:500;">
                 <i class="bi bi-chat"></i> Comment <span>(@Model.PostDetails.CommentCount)</span>
             </a>
         </div>

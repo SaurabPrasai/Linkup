@@ -194,6 +194,10 @@ namespace Linkup.infrastructure.Migrations
                         .HasColumnType("datetime(6)")
                         .HasColumnName("created_at");
 
+                    b.Property<string>("ImageUrl")
+                        .HasColumnType("longtext")
+                        .HasColumnName("image_url");
+
                     b.Property<int>("LikeCount")
                         .HasColumnType("int")
                         .HasColumnName("like_count");

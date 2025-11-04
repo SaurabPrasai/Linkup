@@ -36,6 +36,7 @@ namespace Linkup.web.Controllers
                     Content = post.Content,
                     Fullname = post.User.Fullname,
                     ImageUrl=post.User.ImageUrl,
+                    PostImageUrl=post.ImageUrl,
                     Username = post.User.Username,
                     LikeCount=post.LikeCount,
                     CommentCount=post.CommentCount
@@ -50,9 +51,30 @@ namespace Linkup.web.Controllers
             }
             var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
 
-            await _postService.Create(vModel.NewPost.Content, Guid.Parse(userId));
+            if(vModel.NewPost.Image!=null && vModel.NewPost.Image.Length>0)
+            {
+                var uploadsFolder = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/uploads");
+                if (!Directory.Exists(uploadsFolder))
+                {
+                    Directory.CreateDirectory(uploadsFolder);
+                }
 
-            return RedirectToAction("Index", "Home");
+                var extension = Path.GetExtension(vModel.NewPost.Image.FileName);
+                var uniqueFileName = Guid.NewGuid().ToString() + extension;
+
+                var file = Path.Combine(uploadsFolder, uniqueFileName);
+
+                using var stream = new FileStream(file, FileMode.Create);
+                await vModel.NewPost.Image.CopyToAsync(stream);
+                await _postService.Create(vModel.NewPost.Content, Guid.Parse(userId), uniqueFileName);
+
+            }
+            else
+            {
+                await _postService.Create(vModel.NewPost.Content, Guid.Parse(userId), null);
+            }
+
+                return RedirectToAction("Index", "Home");
         }
 
 
@@ -68,6 +90,7 @@ namespace Linkup.web.Controllers
                 Fullname = post.User.Fullname,
                 Username = post.User.Username,
                 ImageUrl=post.User.ImageUrl,
+                PostImageUrl=post.ImageUrl,
                 LikeCount =post.LikeCount,
                 CommentCount=post.CommentCount,
                 Comments=post.Comments.Select(c=>new CommentViewModel

@@ -1,6 +1,7 @@
 ﻿using Linkup.application.Interfaces.Repositories;
 using Linkup.application.Interfaces.Services;
 using Linkup.domain.Entities;
+using Microsoft.AspNetCore.Http;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -17,9 +18,9 @@ namespace Linkup.application.Services
             _postRepository = postRepository;
             
         }
-       public async Task Create(string content, Guid userId)
+       public async Task Create(string content, Guid userId,string? fileName)
         {
-          Post post = new Post(content, userId);
+          Post post = new Post(content, userId,fileName);
           await _postRepository.CreateAsync(post);
 
         }

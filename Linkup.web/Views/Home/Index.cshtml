@@ -6,12 +6,32 @@
     @* 1️⃣ New Post Card *@
     <div class="card shadow-sm rounded-3 p-4 mb-4">
         <h3 class="fw-semibold mb-3">Create Post</h3>
-        <form method="post" asp-action="CreatePost" asp-controller="Post">
+        <form method="post" asp-action="CreatePost" asp-controller="Post" enctype="multipart/form-data">
             <div class="position-relative">
                 <textarea asp-for="NewPost.Content"
                           class="form-control"
                           style="min-height:7em; outline:none; box-shadow:none;"
                           placeholder="Share your thoughts..."></textarea>
+
+                   <!-- Hidden file input -->
+        <input asp-for="NewPost.Image"
+               type="file"
+               id="fileInput"
+               accept="image/*"
+               style="display:none;" />
+
+
+                <img id="preview" src="#" alt="Preview will appear here"
+                     style="max-width:100%; height:auto; display:none; border:1px solid #ccc; border-radius:8px; padding:5px;" />
+
+    
+        <button type="button"
+                id="selectImageBtn"
+                class="btn btn-primary position-absolute bottom-0 start-0 m-2"
+                style="border:none; outline:none; box-shadow:none;">
+            <i class="bi bi-image"></i> 
+        </button>
+
                 <button type="submit"
                         class="btn btn-primary position-absolute bottom-0 end-0 m-2"
                         style="outline:none; box-shadow:none;">
@@ -38,16 +58,17 @@
             <div class="d-flex flex-column gap-3">
                 @foreach (var post in Model.Posts)
                 {
-                    <div class="card  shadow-sm rounded-3 p-3">
+                    <div class="card shadow-sm rounded-3 p-3" style="margin-bottom:16px;">
                         <div class="d-flex align-items-start gap-3 mb-2">
                             <img src="~/images/@post.ImageUrl"
                                  class="rounded-circle border"
-                                 style="height: 50px; width: 50px; object-fit: cover;"
+                                 style="height: 55px; width: 55px; object-fit: cover; border:2px solid #eaeaea;"
                                  alt="User avatar" />
-                            <div class="flex-grow-1">
+                            <div style="flex-grow:1;">
                                 <div>
                                     <a href="@(User.FindFirstValue(ClaimTypes.NameIdentifier) == post.UserId ? "/Profile" : Url.Action("Details", "Profile", new { userId = post.UserId }))"
-                                       class="fw-bold text-decoration-none text-dark">@post.Fullname</a>
+                                       class="fw-bold text-decoration-none text-dark"
+                                       style="font-size:1.1em;">@post.Fullname</a>
                                     <span class="text-muted ms-2">@('@' + post.Username)</span>
                                 </div>
                                 <div>
@@ -55,22 +76,30 @@
                                 </div>
                             </div>
                         </div>
-                        <p class="my-2 fs-5 text-dark">@post.Content</p>
-                        <div class="d-flex gap-2 mt-2">
+                        <p class="my-2 fs-5 text-dark" style="margin-bottom:14px; margin-top:14px;">@post.Content</p>
 
-                            <button onclick="likePost('@post.Id','@(User.FindFirstValue(ClaimTypes.NameIdentifier))')" id="likeButton-@post.Id" style="outline:none;box-shadow:none;" class="btn btn-primary flex-grow-1 h-100 d-flex align-items-center justify-content-center gap-2">
-                                <i class="bi bi-hand-thumbs-up "></i> Like<span id="likeCount-@post.Id">(@post.LikeCount)</span>
-                                </button>
-                           
+                        @if (post.PostImageUrl != null)
+                        {
+                            <img src="~/uploads/@post.PostImageUrl" alt=""
+                                 style="width:100%; max-height:400px; object-fit:cover; border-radius:12px; margin-bottom:12px; display:block;" />
+                        }
+
+                        <div class="d-flex gap-2 mt-2">
+                            <button onclick="likePost('@post.Id','@(User.FindFirstValue(ClaimTypes.NameIdentifier))')" id="likeButton-@post.Id"
+                                    style="outline:none;box-shadow:none; border-radius:8px; padding:4px 0; font-weight:500;"
+                                    class="btn btn-primary flex-grow-1 h-100 d-flex align-items-center justify-content-center gap-2">
+                                <i class="bi bi-hand-thumbs-up"></i> Like<span id="likeCount-@post.Id">(@post.LikeCount)</span>
+                            </button>
                             <a href="/post/details/@post.Id"
                                class="btn btn-primary flex-grow-1 d-flex align-items-center justify-content-center gap-2"
-                               style="outline:none; box-shadow:none;">
+                               style="outline:none; box-shadow:none; border-radius:8px; padding:4px 0; font-weight:500;">
                                 <i class="bi bi-chat"></i> Comment<span>(@post.CommentCount)</span>
                             </a>
                         </div>
                     </div>
                 }
             </div>
+
         }
     </div>
 </div>
@@ -80,6 +109,38 @@
  
     <script src="~/js/like.js"></script>
      <script src="~/js/notification.js"></script>
+
+     <script>
+        const fileInput = document.getElementById('fileInput');
+        const selectImageBtn = document.getElementById('selectImageBtn');
+        const fileName = document.getElementById('fileName');
+
+        // Open file picker when icon button clicked
+        selectImageBtn.addEventListener('click', () => {
+            fileInput.click();
+        });
+
+          fileInput.addEventListener('change', function (event) {
+            const file = event.target.files[0];
+
+            if (file) {
+                // Create a file reader
+                const reader = new FileReader();
+
+                // When file is read, set image preview src
+                reader.onload = function (e) {
+                    preview.src = e.target.result;
+                    preview.style.display = "block"; // show image
+                };
+
+                // Read the file as a data URL (base64)
+                reader.readAsDataURL(file);
+            } else {
+                preview.src = "#";
+                preview.style.display = "none"; // hide preview if no file
+            }
+        });
+     </script>
 }
 
 

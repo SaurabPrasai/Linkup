@@ -20,6 +20,7 @@ namespace Linkup.infrastructure.EfMapping
             builder.Property(p => p.UserId).HasColumnName("user_id").IsRequired();
             builder.Property(p => p.LikeCount).HasColumnName("like_count").IsRequired();
             builder.Property(p=>p.CommentCount).HasColumnName("comment_count").IsRequired();
+            builder.Property(p=>p.ImageUrl).HasColumnName("image_url");
             builder.HasOne(p => p.User)
                 .WithMany(u=>u.Posts)
                 .HasForeignKey(p => p.UserId)

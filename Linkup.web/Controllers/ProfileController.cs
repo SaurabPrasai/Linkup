@@ -41,6 +41,7 @@ public class ProfileController:Controller
                 Username = user.Username,
                 Content = post.Content,
                 ImageUrl=post.User.ImageUrl,
+                PostImageUrl=post.ImageUrl,
                 UserId = post.UserId.ToString(),
                 LikeCount = post.LikeCount,
                 CommentCount = post.CommentCount,

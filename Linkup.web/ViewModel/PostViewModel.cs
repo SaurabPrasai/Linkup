@@ -8,6 +8,7 @@
 
         public string? ImageUrl { get; set; }
 
+        public string? PostImageUrl { get; set; }
         public int LikeCount { get; set; }
 
         public int CommentCount { get; set; }

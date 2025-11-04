@@ -14,6 +14,8 @@ namespace Linkup.domain.Entities
         public int LikeCount { get;  set; }
         public int CommentCount { get;  set; }
 
+        public string? ImageUrl { get; set; }
+
         public Guid UserId { get; private set; }
         public User User { get; private set; }
         public DateTime CreatedAt { get; private set; }
@@ -25,16 +27,17 @@ namespace Linkup.domain.Entities
 
 
 
-        public Post(string content,Guid userId)
+        public Post(string content,Guid userId, string? imageUrl)
         {
             this.Id = Guid.NewGuid();
             SetContent(content);
             this.UserId = userId;
+            this.ImageUrl = imageUrl;
             var nepalTimeZone = TimeZoneInfo.FindSystemTimeZoneById("Nepal Standard Time");
             this.CreatedAt = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, nepalTimeZone);
             this.LikeCount = 0;
             this.CommentCount = 0;
-
+            ImageUrl = imageUrl;
         }
 
 
